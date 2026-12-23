@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Andrés Bohórquez, computer science student in Guayaquil. Explore five open-source projects in quantum communication, software security and Linux systems.">
+<meta name="description" content="Andrés Bohórquez, computer science student in Guayaquil. Explore scientific software, numerical experiments with D3 and SciPy, and Linux systems.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-OL1vuRIdeTPslU6XNpBa3yg+SNraoSLf6vrPZZR1aA0='; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Guayaquil, Ecuador</title>
@@ -169,7 +169,7 @@ figcaption a{font-weight:700;margin-right:18px}
 .project p{color:#d3e2ea;max-width:56ch}
 #projects :focus-visible{outline-color:var(--white)}
 #experience{padding:clamp(52px,7.5vw,110px) 0;grid-template-columns:30% 1fr;gap:36px 4%}
-#experience>h2{grid-row:1/5;align-self:start}
+#experience>h2{grid-row:1/4;align-self:start}
 .job{grid-template-columns:43% 1fr;gap:5px 5%}
 .job h3{font-size:24px;letter-spacing:-.022em}
 .job h3 b{display:block;font:400 16px/1.4 "DM Sans",sans-serif;margin-top:7px;letter-spacing:0}
@@ -222,21 +222,46 @@ footer p{font-size:20px;max-width:42ch}
 }
 
 @media(max-width:680px){#projects,.background{margin-inline:-5.18%}}
+
+#research{margin-top:clamp(48px,6vw,95px);padding-bottom:clamp(48px,6vw,95px);border-bottom:2px solid var(--ink);scroll-margin-top:30px}
+.studies{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+.studies>a{display:grid;grid-template-rows:auto auto 1fr auto auto;text-decoration:none;border-top:1px solid #9eb3be;padding-top:20px}
+.context{font-size:15px;color:var(--muted)}
+.studies h3{margin-top:8px;font-size:clamp(24px,2.3vw,38px);letter-spacing:-.032em}
+.studies>a>svg,.readings{align-self:center;height:clamp(95px,10vw,145px);width:100%;margin:10px 0}
+.studies text{font-size:18px;font-weight:700;fill:currentColor}
+.studies p{color:var(--muted);max-width:54ch}
+.go{font-size:16px;font-weight:700;text-decoration:underline;text-underline-offset:5px;margin-top:15px}
+.readings{display:flex;align-items:center;justify-content:space-evenly;font:700 clamp(42px,4.2vw,70px)/1 var(--heading)}
+.readings span:last-child{color:var(--red)}
+.readings svg{width:27%;color:var(--muted)}
+.project+.project{border-top:1px solid #42616e}
+@media(max-width:780px){
+ .studies{grid-template-columns:minmax(0,1fr);gap:36px}
+ #research .section-head{display:block;margin-bottom:30px}
+ #research .section-head a{display:inline-block;margin-top:12px}
+ .studies>a>svg,.readings{height:90px}
+}
+@media(max-width:365px){
+ header nav{gap:12px;font-size:13px}
+ #about .links{gap:10px}
+ .primary{padding-inline:12px}
+}
 </style>
 </head>
 <body id="top">
 <a class="skip" href="#projects">Skip to projects</a>
 <header>
   <a href="#top" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M0 28 10 4h5l-4.8 12H16V4h7c8 0 10 8 5 12 6 4 3 12-4 12h-8v-7H8L5 28ZM21 9v5h2a2.5 2.5 0 0 0 0-5Zm0 10v4h3a2 2 0 0 0 0-4Z"/></svg>andrsbv</a>
-  <nav aria-label="Main"><a href="#projects">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main"><a href="#projects">Work</a><a href="#research">Research</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
   <section id="about" aria-labelledby="name">
     <div>
       <span class="place">Guayaquil, Ecuador</span>
       <h1 id="name">Andrés<br>Bohórquez</h1>
-      <p>I study computer science at ESPOL. I build open-source tools to study quantum channels, review software and measure server performance on Linux.</p>
-      <div class="links"><a class="primary" href="/andrsbv/">Try my projects</a><a href="https://github.com/andrsbv">GitHub</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></div>
+      <p>I build scientific tools in Python and Linux servers in C++. I study computer science at ESPOL and test how software behaves at numerical limits.</p>
+      <div class="links"><a class="primary" href="/andrsbv/">Explore projects</a><a href="https://github.com/andrsbv">GitHub</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></div>
     </div>
     <figure>
       <div id="instrument" role="slider" tabindex="0" aria-label="Six-State Boundary. Move error from X to Z in percentage points, holding the mean at 28 percent" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1.68858">
@@ -291,20 +316,20 @@ footer p{font-size:20px;max-width:42ch}
       <h3>Six-State Boundary</h3>
       <p>Can rounding change the sign of a key margin? Test a reading just beyond the threshold at 28% mean error.</p>
     </a>
-    <a class="project" href="/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html?byte=3">
-      <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 24V13 M7 24V5 M11 24V11 M15 24V20 M19 24V3 M23 24V17 M27 24V9 M31 24V4 M35 24V15 M2 28H36"/></svg>
-      <h3>Bitcoin Key-Reveal Lab</h3>
-      <p>The same public key matches a third output under a different encoding. Compare all eight bits in byte 3.</p>
+    <a class="project" href="/andrsbv/demos/boundary-latency.html?pair=3&amp;us=10000#order">
+      <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M2 2v27h34 M3 24h3v-7h3V8h7V4h19 M4 26h8v-4h5v-5h7v-4h6V8h5"/></svg>
+      <h3>Boundary HTTP</h3>
+      <p>Two runs exceeded 10 ms about as often. In one, the longest streak lasted 14 requests. In the other it lasted seven.</p>
     </a>
     <a class="project" href="/andrsbv/demos/workflow-trust-casebook/#entry/diff">
       <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M6 8v16m4 3h18M29 8v6q0 3-3 3H9 M2 2h8v7H2zM25 2h8v7h-8zM2 23h8v7H2zM27 23h8v7h-8z"/></svg>
       <h3>Workflow Trust Auditor</h3>
       <p>Follow a pull request title across four files and inspect the three-line change that keeps it out of shell source.</p>
     </a>
-    <a class="project" href="/andrsbv/demos/boundary-latency.html?us=3200">
-      <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M2 2v27h34 M3 24h3v-7h3V8h7V4h19 M4 26h8v-4h5v-5h7v-4h6V8h5"/></svg>
-      <h3>Boundary HTTP</h3>
-      <p>My server met a 3.2 ms deadline for 98.3% of requests with four clients and 5.9% with 24. Compare both recordings.</p>
+    <a class="project" href="/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html?byte=3">
+      <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 24V13 M7 24V5 M11 24V11 M15 24V20 M19 24V3 M23 24V17 M27 24V9 M31 24V4 M35 24V15 M2 28H36"/></svg>
+      <h3>Bitcoin Key-Reveal Lab</h3>
+      <p>The same public key matches a third output under a different encoding. Compare all eight bits in byte 3.</p>
     </a>
     <a class="project" href="/andrsbv/projects/url-triage/docs/review.html">
       <svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 3h24v13M19 29H3V3 M7 9h16M7 14h9M7 19h6M7 24h9 M30 21a6 6 0 1 1-12 0 6 6 0 1 1 12 0M28.5 25.5 35 31"/></svg>
@@ -312,12 +337,36 @@ footer p{font-size:20px;max-width:42ch}
       <p>Find the host in a redacted address. Sort four examples by review priority without opening any of the links.</p>
     </a>
   </section>
+  <section id="research" aria-labelledby="noteHeading">
+    <div class="section-head"><h2 id="noteHeading">Numerical experiments</h2><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/numerical-checks">Code and measurements</a></div>
+    <div class="studies">
+      <a id="histLink" href="/andrsbv/#histogram">
+        <span class="context">D3 · Independent verification</span>
+        <h3>Which bin gets 0.3 × 3?</h3>
+        <svg viewBox="0 0 420 92" aria-hidden="true">
+          <path d="M4 43H416 M210 4V83" fill="none" stroke="#6c8894" stroke-width="1.5"/>
+          <path d="M4 34v18m51-18v18m52-18v18m51-18v18m104-18v18m51-18v18m52-18v18m51-18v18" stroke="#6c8894"/>
+          <circle cx="158" cy="43" r="9" fill="#b31d42"/><rect x="202" y="35" width="16" height="16" fill="#142d39"/>
+          <path d="M158 33V15h-28m80 38v16h25" fill="none" stroke="#142d39"/>
+          <text x="120" y="21" text-anchor="end" fill="#b31d42">0.3 × 3</text><text x="244" y="75">0.9</text>
+        </svg>
+        <p>Across 36,166 probes, every mismatch fell just below a histogram boundary. Move a point by one floating-point step.</p>
+        <span class="go">Try the histogram</span>
+      </a>
+      <a id="oddsLink" href="/andrsbv/#ratios">
+        <span class="context">SciPy · Local patch</span>
+        <h3>How can a ratio turn negative?</h3>
+        <div class="readings"><span>+4</span><svg viewBox="0 0 110 28" aria-hidden="true"><path d="M1 14H108L96 3m12 11L96 25" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>≈ −4</span></div>
+        <p>The odds ratio should stay at four. Increase the table scale by one at the 64-bit limit and watch the sign change.</p>
+        <span class="go">Find the overflow</span>
+      </a>
+    </div>
+  </section>
   <section id="experience" aria-labelledby="work">
     <h2 id="work">Experience</h2>
     <div class="job"><span class="dates">Mar – Sep 2026</span><h3>Banco Guayaquil<b>Operational Risk Intern</b></h3><p>I worked on digital fraud and phishing analysis, automated data collection and built risk dashboards in Power BI.</p></div>
     <div class="job"><span class="dates">Feb – May 2026</span><h3>Solinal<b>Software Engineering Intern</b></h3><p>I built a template editor with BlockNote, integrated APIs and implemented route access controls in React.</p></div>
     <div class="job"><span class="dates">Oct 2025 – Feb 2026</span><h3>ESPOL<b>Technical Support Assistant</b></h3><p>I supported lab infrastructure and helped resolve network issues.</p></div>
-    <div class="job"><span class="dates">May 2025 – Jan 2026</span><h3>Suplier<b>Full Stack Developer</b></h3><p>I worked on a B2B platform with React Native, Node.js and MySQL, standardized the TypeScript codebase and set up continuous integration.</p></div>
   </section>
   <section class="background" id="skills" aria-label="Skills and education">
     <div>
@@ -332,7 +381,7 @@ footer p{font-size:20px;max-width:42ch}
   </section>
 </main>
 <footer id="contact">
-  <p>I’m interested in internships in security and software engineering.</p>
+  <p>I’m interested in internships in scientific computing, systems and software security.</p>
   <div class="links"><a href="mailto:andres.bohorquez.villao23@gmail.com">Email me</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="https://github.com/andrsbv">GitHub</a><a href="#top">Back to top</a></div>
 </footer>
 <script>
